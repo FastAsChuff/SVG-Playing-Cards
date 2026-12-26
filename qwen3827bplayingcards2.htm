@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fifty-Two — 52 SVG Playing Cards</title>
+<meta name="description" content="A standard deck of 52 playing cards drawn as copy-ready SVG graphics.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<script>
+  /* Load the optional display font without making it render-blocking.
+     If offline / blocked, the page falls back to Georgia / system fonts. */
+  (function () {
+    var link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap';
+    link.media = 'print';
+    link.onload = function () { link.media = 'all'; };
+    link.onerror = function () {
+      if (link.parentNode) link.parentNode.removeChild(link);
+    };
+    document.head.appendChild(link);
+  })();
+</script>
+<style>
+  :root{
+    --gold:#d9a441;
+    --gold-soft:rgba(217,164,65,.28);
+    --ink:#eef0e9;
+    --muted:#9db4a6;
+    --red:#e05260;
+    --black-ink:#26272e;
+    --cw:calc(20vh * 5 / 7);          /* card width: 5:7 ratio of 20vh */
+    --display:'Fraunces', Georgia, 'Times New Roman', serif;
+    --body:'Avenir Next','Segoe UI',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0}
+  html{scroll-behavior:smooth}
+  body{
+    font:15px/1.55 var(--body);
+    color:var(--ink);
+    min-height:100vh;
+    background-color:#082519;
+    background-image:radial-gradient(130% 100% at 50% -30%, #17604a 0%, #0e3f2e 42%, #082519 100%);
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+    overflow-x:hidden;
+  }
+  /* felt grain */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;mix-blend-mode:overlay;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* vignette */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:radial-gradient(120% 120% at 50% 45%, transparent 55%, rgba(0,0,0,.42) 100%);
+  }
+  ::selection{background:var(--gold);color:#1c1508}
+  .masthead,.toolbar,main,footer{position:relative;z-index:1}
+
+  /* ------- drifting suit watermarks ------- */
+  .wm{position:fixed;z-index:0;opacity:.05;pointer-events:none}
+  .wm svg{width:100%;height:100%}
+  .wm-spade{width:46vh;height:46vh;top:5vh;right:-7vh;animation:drift1 46s ease-in-out infinite alternate}
+  .wm-heart{width:40vh;height:40vh;bottom:-9vh;left:-5vh;animation:drift2 58s ease-in-out infinite alternate}
+  @keyframes drift1{to{transform:translateY(-32px) rotate(7deg)}}
+  @keyframes drift2{to{transform:translateY(26px) rotate(-6deg)}}
+
+  /* ------- masthead ------- */
+  .masthead{
+    display:flex;align-items:flex-end;justify-content:space-between;gap:28px;flex-wrap:wrap;
+    max-width:1500px;margin:0 auto;padding:36px 4vw 18px;
+  }
+  .brand{display:flex;align-items:center;gap:22px}
+  .fan{width:112px;flex:none}
+  .fan svg{width:100%;height:auto;display:block;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:bob 7s ease-in-out infinite alternate}
+  @keyframes bob{to{transform:translateY(-5px) rotate(-1.5deg)}}
+  .kicker{font:700 11px/1 var(--body);letter-spacing:.28em;color:var(--gold);margin-bottom:8px}
+  h1{font:800 clamp(30px, 3vh + 18px, 46px)/1 var(--display);letter-spacing:-.5px}
+  .sub{color:var(--muted);margin-top:8px;max-width:56ch}
+  .specs{display:flex;gap:26px;text-align:right}
+  .specs div{border-right:1px solid rgba(217,164,65,.25);padding-right:26px}
+  .specs div:last-child{border-right:0;padding-right:0}
+  .specs dt{font:600 10px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+  .specs dd{font:600 17px/1.2 var(--display);color:var(--gold)}
+  .swatch{display:inline-block;width:.7em;height:.7em;border-radius:3px;vertical-align:-.05em;margin:0 .2em 0 .5em}
+  .swatch.b{background:var(--black-ink);outline:1px solid rgba(255,255,255,.3)}
+  .swatch.r{background:#c8203a}
+
+  /* ------- sticky toolbar ------- */
+  .toolbar{
+    position:sticky;top:0;z-index:20;
+    display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
+    padding:10px 4vw;background:rgba(8,29,20,.92);
+    border-top:1px solid var(--gold-soft);border-bottom:1px solid var(--gold-soft);
+    backdrop-filter:blur(6px);
+  }
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;cursor:pointer;
+    font:600 13px/1 var(--body);color:var(--ink);
+    border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);
+    transition:transform .15s,background .15s,border-color .15s;
+  }
+  .chip:hover{transform:translateY(-1px);border-color:rgba(217,164,65,.65);background:rgba(217,164,65,.08)}
+  .chip.on{background:var(--gold);border-color:var(--gold);color:#221a07;font-weight:700}
+  .chip .g{font-size:15px;line-height:1}
+  .g.r{color:var(--red)} .g.b{color:#dfe8e1} .g.a{color:var(--gold)}
+  .chip.on .g{color:#221a07}
+  .search{
+    flex:1 1 220px;max-width:380px;padding:9px 14px;border-radius:9px;
+    border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.28);
+    color:var(--ink);font:inherit;
+  }
+  .search::placeholder{color:var(--muted)}
+  .search:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,164,65,.18)}
+  .count{font-size:12px;color:var(--muted);letter-spacing:.04em;min-width:96px;text-align:right}
+  .actions{display:flex;gap:8px}
+  .btn{
+    padding:9px 15px;border-radius:9px;cursor:pointer;font:600 13px/1 var(--body);
+    color:var(--ink);border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.05);
+    transition:transform .15s,background .15s,border-color .15s;
+  }
+  .btn:hover{transform:translateY(-1px);border-color:var(--gold)}
+  .btn.gold{background:var(--gold);border-color:var(--gold);color:#20180a;font-weight:700}
+  .btn.gold:hover{background:#e7b254}
+
+  /* ------- card grid ------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(auto-fill, var(--cw));justify-content:center;
+    gap:1.5vh 1.15vh;padding:26px 4vw 56px;max-width:1600px;margin:0 auto;
+  }
+  .card{
+    width:var(--cw);height:20vh;background:none;border:0;padding:0;cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+    animation:deal .5s cubic-bezier(.2,.7,.3,1.15) both;animation-delay:calc(var(--i,0)*13ms);
+  }
+  @keyframes deal{from{opacity:0;transform:translateY(16px) rotate(1.5deg) scale(.96)}}
+  .card svg{
+    width:100%;height:100%;display:block;border-radius:5px;
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.45));
+    transition:transform .18s ease,filter .18s ease;
+  }
+  .card:hover svg,.card:focus-visible svg{transform:translateY(-7px) scale(1.04);filter:drop-shadow(0 16px 16px rgba(0,0,0,.55))}
+  .card:active svg{transform:translateY(-2px) scale(1.02)}
+  .card:focus-visible{outline:2px solid var(--gold);outline-offset:4px;border-radius:10px}
+  .card.hide,.suit-head.hide{display:none}
+  .suit-head{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin-top:12px}
+  .suit-head:first-child{margin-top:0}
+  .suit-head .t{
+    display:flex;align-items:center;gap:10px;
+    font:700 12px/1 var(--body);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
+  }
+  .suit-head .t .g{font-size:18px;letter-spacing:0}
+  .suit-head::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(217,164,65,.5),rgba(217,164,65,.04))}
+  .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+  /* ------- source drawer ------- */
+  .drawer{
+    position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:60;
+    width:min(960px, calc(100vw - 24px));
+    background:#0f1b15;border:1px solid var(--gold-soft);border-radius:14px;
+    box-shadow:0 24px 60px rgba(0,0,0,.55);
+    max-height:54vh;display:grid;grid-template-columns:200px 1fr;overflow:hidden;
+    animation:rise .28s cubic-bezier(.2,.7,.3,1);
+  }
+  @keyframes rise{from{opacity:0;transform:translate(-50%,18px)}}
+  [hidden]{display:none!important}
+  .prev{
+    display:grid;place-items:center;padding:20px 14px;
+    background:radial-gradient(90% 60% at 50% 30%, rgba(217,164,65,.09), transparent);
+    border-right:1px solid rgba(255,255,255,.08);
+  }
+  .prev svg{width:min(160px,36vh);height:auto;border-radius:8px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.5))}
+  .src-wrap{display:flex;flex-direction:column;min-width:0}
+  .src-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.09);flex-wrap:wrap}
+  .src-bar strong{font:600 15px/1.2 var(--display)}
+  .src-bar code{font:600 11px/1 ui-monospace,Menlo,Consolas,monospace;color:var(--gold);background:rgba(217,164,65,.12);padding:4px 7px;border-radius:6px}
+  .spacer{flex:1}
+  .src-bar .btn{padding:7px 12px}
+  pre.src{
+    flex:1;overflow:auto;padding:14px 16px;margin:0;
+    font:11.5px/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#cfe0d2;
+  }
+  pre.src::-webkit-scrollbar{height:9px;width:9px}
+  pre.src::-webkit-scrollbar-thumb{background:rgba(217,164,65,.3);border-radius:5px}
+
+  /* ------- toast + footer ------- */
+  .toast{
+    position:fixed;top:16px;right:16px;z-index:80;pointer-events:none;
+    background:#152a1f;border:1px solid var(--gold);border-radius:10px;
+    padding:11px 16px;font-weight:600;font-size:13.5px;color:var(--ink);
+    box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(-10px);transition:.25s;
+  }
+  .toast.show{opacity:1;transform:none}
+  footer{
+    max-width:1100px;margin:0 auto;padding:18px 4vw 44px;
+    border-top:1px solid rgba(217,164,65,.15);color:var(--muted);font-size:13px;
+  }
+  footer ul{list-style:none;display:grid;gap:7px}
+  footer li{padding-left:20px;position:relative}
+  footer li::before{content:"◆";position:absolute;left:0;top:0;font-size:9px;color:var(--gold)}
+  footer code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;color:#e8d9b0}
+
+  @media (max-width:900px){ .specs{display:none} .count{display:none} }
+  @media (max-width:640px){
+    :root{--cw:calc(26vh * 5 / 7)}
+    .card{height:26vh}
+    .drawer{grid-template-columns:1fr;max-height:60vh}
+    .prev{padding:14px;border-right:0;border-bottom:1px solid rgba(255,255,255,.08)}
+    .prev svg{width:92px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="wm wm-spade" id="wmS" aria-hidden="true"></div>
+<div class="wm wm-heart" id="wmH" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="brand">
+    <div class="fan" id="fan" aria-hidden="true"></div>
+    <div>
+      <p class="kicker">SVG DECK KIT</p>
+      <h1>The Fifty-Two</h1>
+      <p class="sub">A standard deck drawn as copy-ready vector cards — <strong style="color:var(--ink)">click any card to copy its standalone &lt;svg&gt;</strong>, or browse the source in the drawer below.</p>
+    </div>
+  </div>
+  <dl class="specs">
+    <div><dt>Cards</dt><dd>52</dd></div>
+    <div><dt>ViewBox</dt><dd>300 × 420</dd></div>
+    <div><dt>Inks</dt><dd>2<span class="swatch b"></span><span class="swatch r"></span></dd></div>
+  </dl>
+</header>
+
+<nav class="toolbar" aria-label="Deck tools">
+  <div class="chips" id="chips"></div>
+  <input id="search" class="search" type="search" placeholder="Jump to a card — try 7h, Q♣, king of spades" autocomplete="off" aria-label="Find a card">
+  <span class="count" id="count"></span>
+  <div class="actions">
+    <button id="copyAll" class="btn gold" type="button">Copy all · JSON</button>
+    <button id="dlAll" class="btn" type="button">Download JSON</button>
+  </div>
+</nav>
+
+<main>
+  <div class="grid" id="grid"></div>
+  <p class="empty" id="empty" hidden>No cards match — clear the search or pick another suit.</p>
+</main>
+
+<footer>
+  <ul>
+    <li>Clicking a card copies its full standalone <code>&lt;svg&gt;</code> to the clipboard and opens its source in the drawer (download <code>.svg</code> available there).</li>
+    <li>All 52 cards share <code>viewBox="0 0 300 420"</code> (5:7) and scale losslessly — paste inline or wrap in an <code>&lt;img&gt;</code> data URI.</li>
+    <li>Inks: black suits <code>#26272e</code>, red suits <code>#c8203a</code>; indices and face letters are set in Georgia serif. Lower pips are turned over, as on real cards.</li>
+    <li>JSON export keys use the standard poker 52-card IDs: <code>S_A</code>, <code>H_10</code>, <code>D_Q</code>, <code>C_K</code>… No jokers, as requested.</li>
+  </ul>
+</footer>
+
+<aside class="drawer" id="drawer" hidden aria-label="Card source">
+  <div class="prev" id="dPrev"></div>
+  <div class="src-wrap">
+    <div class="src-bar">
+      <strong id="dName"></strong><code id="dId"></code>
+      <span class="spacer"></span>
+      <button id="dCopy" class="btn gold" type="button">Copy SVG</button>
+      <button id="dDl" class="btn" type="button">Download .svg</button>
+      <button id="dClose" class="btn" type="button" aria-label="Close source drawer">✕</button>
+    </div>
+    <pre class="src" id="dCode"></pre>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><p style="padding:40px;text-align:center">This deck is generated with JavaScript — please enable it to see the cards.</p></noscript>
+
+<script>
+'use strict';
+
+/* ================= suit geometry =================
+   Each suit is stored as one or more simple path fragments.
+   Overlapping fragments are filled with the same solid ink, so the
+   spade and club stems fill in the middle without relying on nonzero
+   winding cancellation. Diamonds are 1.2x the round suits so their
+   leaner silhouette does not read as small. */
+const SUIT_PARTS = {
+  spades: [
+    'M0 -36 C6 -25 34 -10 34 8 C34 21 21 26 10 22 C4 20 1 15 0 10 C-1 15 -4 20 -10 22 C-21 26 -34 21 -34 8 C-34 -10 -6 -25 0 -36 Z',
+    'M-5 6 C-2 5 2 5 5 6 C7 16 11 26 16 34 L-16 34 C-11 26 -7 16 -5 6 Z'
+  ],
+  hearts: [
+    'M0 36 C-7 22 -38 4 -38 -14 C-38 -30 -24 -36 -12 -36 C-4 -36 0 -30 0 -24 C0 -30 4 -36 12 -36 C24 -36 38 -30 38 -14 C38 4 7 22 0 36 Z'
+  ],
+  diamonds: [
+    'M0 -43.2 C6 -16.8 16.8 -7.2 32.4 0 C16.8 7.2 6 16.8 0 43.2 C-6 16.8 -16.8 7.2 -32.4 0 C-16.8 -7.2 -6 -16.8 0 -43.2 Z'
+  ],
+  clubs: [
+    'M17 -16 A17 17 0 1 0 -17 -16 A17 17 0 1 0 17 -16 Z',
+    'M0 9 A17 17 0 1 0 -34 9 A17 17 0 1 0 0 9 Z',
+    'M34 9 A17 17 0 1 0 0 9 A17 17 0 1 0 34 9 Z',
+    'M-16 36 L16 36 C14.5 28 12.5 21 10 14 C3 -4 -3 -4 -10 14 C-12.5 21 -14.5 28 -16 36 Z'
+  ]
+};
+
+const SUITS = {
+  spades  : { key:'S', glyph:'♠', color:'#26272e', name:'spades'  },
+  hearts  : { key:'H', glyph:'♥', color:'#c8203a', name:'hearts'  },
+  diamonds: { key:'D', glyph:'♦', color:'#c8203a', name:'diamonds'},
+  clubs   : { key:'C', glyph:'♣', color:'#26272e', name:'clubs'   }
+};
+
+const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const RANK_NAMES = {A:'Ace',2:'Two',3:'Three',4:'Four',5:'Five',6:'Six',7:'Seven',8:'Eight',9:'Nine',10:'Ten',J:'Jack',Q:'Queen',K:'King'};
+const RANK_LOOKUP = {a:'A',ace:'A',2:'2',two:'2',3:'3',three:'3',4:'4',four:'4',5:'5',five:'5',
+                     6:'6',six:'6',7:'7',seven:'7',8:'8',eight:'8',9:'9',nine:'9',
+                     10:'10',ten:'10',j:'J',jack:'J',q:'Q',queen:'Q',k:'K',king:'K'};
+
+/* standard pip layouts: [x, y, scale, flip] — lower half turned over */
+const P = 0.55;
+const PIP_POS = {
+  'A' : [[150,210,1.15]],
+  '2' : [[150,100,P],[150,320,P,1]],
+  '3' : [[150,100,P],[150,210,P],[150,320,P,1]],
+  '4' : [[106,100,P],[194,100,P],[106,320,P,1],[194,320,P,1]],
+  '5' : [[106,100,P],[194,100,P],[150,210,P],[106,320,P,1],[194,320,P,1]],
+  '6' : [[106,100,P],[194,100,P],[106,210,P],[194,210,P],[106,320,P,1],[194,320,P,1]],
+  '7' : [[106,100,P],[194,100,P],[150,155,P],[106,210,P],[194,210,P],[106,320,P,1],[194,320,P,1]],
+  '8' : [[106,100,P],[194,100,P],[150,155,P],[106,210,P],[194,210,P],[150,265,P,1],[106,320,P,1],[194,320,P,1]],
+  '9' : [[106,100,P],[194,100,P],[106,155,P],[194,155,P],[150,210,P],[106,265,P,1],[194,265,P,1],[106,320,P,1],[194,320,P,1]],
+  '10': [[106,100,P],[194,100,P],[150,127,P],[106,155,P],[194,155,P],[106,265,P,1],[194,265,P,1],[150,293,P,1],[106,320,P,1],[194,320,P,1]]
+};
+
+const ind = (s, pad) => s.split('\n').map(l => pad + l).join('\n');
+
+function suitPathsMarkup(suit, transform, fill, indent) {
+  const pad = indent || '';
+  const fillAttr = fill ? ' fill="' + fill + '"' : '';
+  return SUIT_PARTS[suit].map(function(d) {
+    return pad + '<path d="' + d + '"' + fillAttr + ' transform="' + transform + '"/>';
+  }).join('\n');
+}
+
+/* ================= card builder ================= */
+function cardSVG(suit, rank){
+  const S = SUITS[suit], c = S.color;
+  const label = RANK_NAMES[rank] + ' of ' + S.name;
+  const fs = rank === '10' ? 36 : 44;
+  const ix = rank === '10' ? 47 : 42;
+
+  const idx = [
+    '<g fill="' + c + '">',
+    '  <text x="28" y="66" font-family="Georgia, \'Times New Roman\', serif" font-size="' + fs + '" font-weight="700">' + rank + '</text>',
+    suitPathsMarkup(suit, 'translate(' + ix + ' 97) scale(0.3)', null, '  '),
+    '</g>'
+  ].join('\n');
+
+  let center;
+  if (rank === 'J' || rank === 'Q' || rank === 'K') {
+    center = [
+      '<rect x="76" y="84" width="148" height="252" rx="12" fill="none" stroke="' + c + '" stroke-width="3"/>',
+      '<rect x="84" y="92" width="132" height="236" rx="8" fill="none" stroke="' + c + '" stroke-width="1.5" opacity="0.45"/>',
+      '<g fill="' + c + '">',
+      suitPathsMarkup(suit, 'translate(150 128) scale(0.34)', null, '  '),
+      '</g>',
+      '<text x="150" y="258" text-anchor="middle" font-family="Georgia, \'Times New Roman\', serif" font-size="104" font-weight="700" fill="' + c + '">' + rank + '</text>',
+      '<g fill="' + c + '">',
+      suitPathsMarkup(suit, 'translate(150 300) scale(0.5)', null, '  '),
+      '</g>'
+    ].join('\n');
+  } else {
+    center = [
+      '<g fill="' + c + '">',
+      PIP_POS[rank].map(function(pt){
+        const sc = pt[2].toFixed(2);
+        const transform = 'translate(' + pt[0] + ' ' + pt[1] + ') scale(' + sc + ' ' + (pt[3] ? -sc : sc) + ')';
+        return suitPathsMarkup(suit, transform, null, '  ');
+      }).join('\n'),
+      '</g>'
+    ].join('\n');
+  }
+
+  return [
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" width="300" height="420" role="img" aria-label="' + label + '">',
+    '  <title>' + label + '</title>',
+    '  <rect x="5" y="5" width="290" height="410" rx="24" fill="#fcfbf5" stroke="#c8cfc9" stroke-width="3"/>',
+    '  <rect x="14" y="14" width="272" height="392" rx="16" fill="none" stroke="#e6e9e1" stroke-width="2"/>',
+    ind(idx, '  '),
+    ind(center, '  '),
+    '  <g transform="rotate(180 150 210)">',
+    ind(idx, '    '),
+    '  </g>',
+    '</svg>'
+  ].join('\n');
+}
+
+/* ================= build the deck ================= */
+const deck = [];
+for (const suit of Object.keys(SUITS)) {
+  for (const rank of RANKS) {
+    deck.push({
+      suit, rank,
+      id: SUITS[suit].key + '_' + rank,
+      name: RANK_NAMES[rank] + ' of ' + SUITS[suit].name,
+      svg: cardSVG(suit, rank)
+    });
+  }
+}
+const byId = {};
+deck.forEach(c => byId[c.id] = c);
+
+/* ================= render grid ================= */
+const grid = document.getElementById('grid');
+const frag = document.createDocumentFragment();
+let idxN = 0;
+
+for (const suit of Object.keys(SUITS)) {
+  const S = SUITS[suit];
+  const head = document.createElement('div');
+  head.className = 'suit-head';
+  head.dataset.suit = suit;
+  const gcls = (suit === 'hearts' || suit === 'diamonds') ? 'r' : 'b';
+  head.innerHTML = '<span class="t"><span class="g ' + gcls + '">' + S.glyph + '</span>' + S.name + ' · A–K</span>';
+  frag.appendChild(head);
+
+  for (const card of deck.filter(c => c.suit === suit)) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'card';
+    b.dataset.suit = card.suit;
+    b.dataset.id = card.id;
+    b.style.setProperty('--i', idxN++);
+    b.setAttribute('aria-label', 'Copy SVG: ' + card.name);
+    b.title = card.name + ' — click to copy SVG';
+    b.innerHTML = card.svg;
+    b.addEventListener('click', function(){
+      select(card);
+      copyText(card.svg, card.name + ' SVG copied to clipboard');
+    });
+    frag.appendChild(b);
+  }
+}
+grid.appendChild(frag);
+
+/* ================= masthead decorations ================= */
+document.getElementById('fan').innerHTML =
+  '<svg viewBox="0 0 120 70">' +
+  ['spades','hearts','diamonds','clubs'].map(function(s, i){
+    const c = SUITS[s].color;
+    return '<g transform="rotate(' + (i - 1.5) * 17 + ' 60 50)">' +
+           '<rect x="42" y="8" width="36" height="54" rx="6" fill="#fcfbf5" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>' +
+           suitPathsMarkup(s, 'translate(60 35) scale(0.34)', c, '') +
+           '</g>';
+  }).join('') + '</svg>';
+
+function suitMark(suit){
+  return '<svg viewBox="-48 -48 96 96" aria-hidden="true">' +
+    SUIT_PARTS[suit].map(d => '<path d="' + d + '" fill="#ffffff"/>').join('') +
+    '</svg>';
+}
+document.getElementById('wmS').innerHTML = suitMark('spades');
+document.getElementById('wmH').innerHTML = suitMark('hearts');
+
+/* ================= toolbar: chips + search ================= */
+const chipsEl = document.getElementById('chips');
+const searchEl = document.getElementById('search');
+const countEl = document.getElementById('count');
+const emptyEl = document.getElementById('empty');
+let fSuit = 'all', fQ = '', lastSig = '';
+
+[['all','All','✦','a'],
+ ['spades','Spades','♠','b'],
+ ['hearts','Hearts','♥','r'],
+ ['diamonds','Diamonds','♦','r'],
+ ['clubs','Clubs','♣','b']
+].forEach(function(d){
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'chip' + (d[0] === 'all' ? ' on' : '');
+  b.dataset.suit = d[0];
+  b.innerHTML = '<span class="g ' + d[3] + '">' + d[2] + '</span>' + d[1];
+  b.addEventListener('click', function(){
+    fSuit = d[0];
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
+    apply();
+  });
+  chipsEl.appendChild(b);
+});
+
+const RANK_RE  = '(?:A|2|3|4|5|6|7|8|9|10|J|Q|K|ace|two|three|four|five|six|seven|eight|nine|ten|jack|queen|king)';
+const SUIT_RE  = '(?:[SHDC]|spades?|hearts?|diamonds?|clubs?|♠|♥|♦|♣)';
+const PAT = new RegExp('^\\s*(' + RANK_RE + ')\\s*(?:of\\s+)?(' + SUIT_RE + ')?\\s*$', 'i');
+
+function matches(id, q){
+  if (!q.trim()) return true;
+  const card = byId[id], s = SUITS[card.suit];
+  const m = q.trim().toLowerCase().match(PAT);
+  if (m) {
+    const r = RANK_LOOKUP[m[1]];
+    let st = null;
+    if (m[2]) {
+      const t = m[2];
+      st = Object.keys(SUITS).find(function(k){
+        const S = SUITS[k];
+        return S.key.toLowerCase() === t || S.name === t || S.glyph === m[2];
+      }) || null;
+    }
+    return card.rank === r && (!st || card.suit === st);
+  }
+  const hay = (card.name + ' ' + s.glyph + ' ' + s.name + ' ' + card.rank + ' ' + id).toLowerCase();
+  return hay.includes(q.trim().toLowerCase());
+}
+
+function apply(){
+  let shown = 0;
+  const sigParts = [];
+
+  document.querySelectorAll('.card').forEach(function(el){
+    const ok = (fSuit === 'all' || el.dataset.suit === fSuit) && matches(el.dataset.id, fQ);
+    el.classList.toggle('hide', !ok);
+    if (ok) {
+      shown++;
+      sigParts.push(el.dataset.id);
+    }
+  });
+
+  /* Re-deal only when the visible set actually changes.
+     Use one forced reflow instead of one per card. */
+  const sig = sigParts.join(',');
+  if (sig !== lastSig) {
+    lastSig = sig;
+    const vis = Array.prototype.filter.call(
+      document.querySelectorAll('.card'),
+      el => !el.classList.contains('hide')
+    );
+    vis.forEach(function(el, i){
+      el.style.setProperty('--i', i);
+      el.style.animation = 'none';
+    });
+    void grid.offsetWidth;
+    vis.forEach(function(el){
+      el.style.animation = '';
+    });
+  }
+
+  document.querySelectorAll('.suit-head').forEach(function(h){
+    const any = document.querySelector('.card[data-suit="' + h.dataset.suit + '"]:not(.hide)');
+    h.classList.toggle('hide', !any);
+  });
+
+  countEl.textContent = shown + ' of 52 shown';
+  emptyEl.hidden = shown !== 0;
+}
+
+searchEl.addEventListener('input', function(){
+  fQ = this.value;
+  apply();
+});
+apply();
+
+/* ================= source drawer ================= */
+const drawer = document.getElementById('drawer');
+const dPrev  = document.getElementById('dPrev');
+const dName  = document.getElementById('dName');
+const dId    = document.getElementById('dId');
+const dCode  = document.getElementById('dCode');
+let current = null;
+
+function select(card){
+  if (!card || !card.svg) return;
+  current = card;
+  dPrev.innerHTML = card.svg;
+  dName.textContent = card.name;
+  dId.textContent = card.id;
+  dCode.textContent = card.svg;
+  dCode.scrollTop = 0;
+  drawer.hidden = false;
+}
+
+function closeDrawer(){
+  drawer.hidden = true;
+  current = null;
+}
+
+document.getElementById('dCopy').addEventListener('click', function(){
+  if (current) copyText(current.svg, current.name + ' SVG copied to clipboard');
+});
+
+document.getElementById('dDl').addEventListener('click', function(){
+  if (current) {
+    download(current.suit + '-' + current.rank + '.svg', current.svg, 'image/svg+xml');
+    toast(current.rank + SUITS[current.suit].glyph + ' downloaded as .svg');
+  }
+});
+
+document.getElementById('dClose').addEventListener('click', closeDrawer);
+
+/* ================= copy / download / toast =================
+   Clipboard copy tries the modern API first, then falls back to
+   Range + execCommand. Failed copies report failure rather than
+   showing a false success toast. */
+function copyText(text, msg){
+  const done = () => toast(msg);
+  const fail = () => toast('Copy failed — select the code in the drawer and copy manually', false);
+
+  function fallback(){
+    let ok = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:2px;height:2px;padding:0;border:0;opacity:0.01;';
+      document.body.appendChild(ta);
+
+      const range = document.createRange();
+      range.selectNodeContents(ta);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+
+      try {
+        ok = document.execCommand('copy');
+      } catch (e) {
+        ok = false;
+      }
+
+      sel.removeAllRanges();
+      ta.remove();
+    } catch (e) {
+      ok = false;
+    }
+
+    if (ok) {
+      done();
+    } else {
+      fail();
+    }
+  }
+
+  try {
+    if (window.navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(fallback);
+      return;
+    }
+  } catch (e) {
+    /* fall through to legacy path */
+  }
+
+  fallback();
+}
+
+function download(name, text, type){
+  try {
+    const url = URL.createObjectURL(new Blob([text], { type: type }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    if (a.parentNode) a.parentNode.removeChild(a);
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+  } catch (e) {
+    toast('Download failed', false);
+  }
+}
+
+const toastEl = document.getElementById('toast');
+let tt;
+
+function toast(msg, ok) {
+  const prefix = (ok === false) ? '✕ ' : '✓ ';
+  toastEl.textContent = prefix + msg;
+  toastEl.classList.add('show');
+  clearTimeout(tt);
+  tt = setTimeout(function(){
+    toastEl.classList.remove('show');
+  }, 2300);
+}
+
+/* whole-deck export: { "S_A": "<svg>…", "H_10": "<svg>…", … } */
+function deckJSON(){
+  const o = {};
+  deck.forEach(c => o[c.id] = c.svg);
+  return JSON.stringify(o, null, 2);
+}
+
+document.getElementById('copyAll').addEventListener('click', function(){
+  copyText(deckJSON(), 'All 52 cards copied as JSON');
+});
+
+document.getElementById('dlAll').addEventListener('click', function(){
+  download('fifty-two-cards.json', deckJSON(), 'application/json');
+  toast('fifty-two-cards.json downloaded');
+});
+
+/* ================= keyboard ================= */
+window.addEventListener('keydown', function(e){
+  if (e.key === 'Escape') closeDrawer();
+
+  if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const t = e.target;
+    const editable = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+    if (!editable) {
+      e.preventDefault();
+      searchEl.focus();
+    }
+  }
+});
+</script>
+</body>
+</html>
+
